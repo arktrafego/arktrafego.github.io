@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARK – Tráfego pago e marketing para negócios locais | Laguna e Tubarão</title>
+<meta name="description" content="A ARK planeja e gerencia anúncios no Meta e no Google, cuida do social media e entrega um painel de resultados que você acompanha quando quiser.">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papel:#F2F5EF;      /* fundo claro, levemente esverdeado */
+  --tinta:#0F2A24;      /* verde-floresta profundo para texto */
+  --mata:#12795F;       /* verde da marca */
+  --lima:#C9EE5B;       /* lima do logo, usado com moderação */
+  --musgo:#5E7A71;      /* texto secundário */
+  --linha:#D5DED6;
+  --branco:#FFFFFF;
+  --display:'Bricolage Grotesque',system-ui,sans-serif;
+  --texto:'Instrument Sans',system-ui,sans-serif;
+  --max:1160px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--papel);color:var(--tinta);font:400 17px/1.6 var(--texto);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--mata);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(32px,4.4vw,52px);font-weight:700;max-width:18ch}
+.lead{color:var(--musgo);font-size:19px;max-width:56ch}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 16px var(--texto);text-decoration:none;padding:15px 24px;border-radius:999px;transition:transform .15s, background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-wpp{background:var(--tinta);color:var(--branco)}
+.btn-wpp:hover{background:var(--mata)}
+.btn-wpp svg{width:20px;height:20px}
+.btn-sec{color:var(--tinta);padding-left:4px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--mata)}
+
+/* topo */
+header{position:sticky;top:0;z-index:20;background:rgba(242,245,239,.88);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+header.rolou{border-color:var(--linha)}
+.topo{display:flex;align-items:center;justify-content:space-between;height:76px}
+.topo img{height:40px;width:auto}
+.topo nav{display:flex;gap:30px;align-items:center}
+.topo nav a{text-decoration:none;font-weight:500;font-size:15px}
+.topo nav a:not(.btn):hover{color:var(--mata)}
+.topo .btn{padding:11px 18px;font-size:15px}
+@media(max-width:860px){.topo nav a:not(.btn){display:none}}
+
+/* hero */
+.hero{padding:72px 0 96px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(44px,6.4vw,84px);font-weight:800;margin-bottom:26px}
+.hero h1 span{display:block;color:var(--mata)}
+.hero .lead{margin-bottom:34px}
+.hero .acoes{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.hero .regiao{margin-top:34px;font-size:15px;color:var(--musgo);display:flex;gap:10px;align-items:center}
+.hero .regiao svg{width:18px;height:18px;flex:none}
+@media(max-width:920px){.hero .wrap{grid-template-columns:1fr}.hero{padding:40px 0 64px}}
+
+/* painel do hero */
+.painel{background:var(--tinta);color:var(--papel);border-radius:28px;padding:28px;position:relative;box-shadow:0 30px 60px -30px rgba(15,42,36,.55)}
+.painel-topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;font-size:14px;color:#A9C2B8}
+.painel-topo b{color:var(--papel);font-weight:600;font-size:15px}
+.pilula{background:rgba(201,238,91,.14);color:var(--lima);padding:5px 12px;border-radius:999px;font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.kpi{background:rgba(255,255,255,.06);border-radius:16px;padding:14px}
+.kpi small{display:block;color:#A9C2B8;font-size:12.5px;margin-bottom:4px}
+.kpi strong{font:700 26px var(--display);letter-spacing:-.01em}
+.kpi em{display:block;font-style:normal;font-size:12.5px;color:var(--lima);margin-top:2px}
+.grafico{width:100%;height:auto}
+.grafico .linha{fill:none;stroke:var(--lima);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:900;stroke-dashoffset:900;animation:traca 2.2s .3s ease-out forwards}
+.grafico .area{fill:url(#g);opacity:0;animation:aparece .8s 2s forwards}
+.grafico .no{fill:var(--tinta);stroke:var(--lima);stroke-width:3;opacity:0;animation:aparece .3s forwards}
+.grafico .grade line{stroke:rgba(255,255,255,.08)}
+.cursor{position:absolute;width:30px;right:34px;bottom:64px;opacity:0;animation:aparece .4s 2.3s forwards}
+.nota-ex{font-size:12px;color:#7E9990;margin-top:12px}
+@keyframes traca{to{stroke-dashoffset:0}}
+@keyframes aparece{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.grafico .linha{animation:none;stroke-dashoffset:0}.grafico .area,.grafico .no,.cursor{animation:none;opacity:1}}
+
+/* dores */
+.dores{border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);background:var(--branco)}
+.dores .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.dor{padding:34px 28px 34px 0}
+.dor+.dor{padding-left:28px;border-left:1px solid var(--linha)}
+.dor p{font:600 20px/1.3 var(--display)}
+.dor span{display:block;margin-top:8px;color:var(--musgo);font-size:15.5px;font-family:var(--texto);font-weight:400}
+@media(max-width:820px){.dores .wrap{grid-template-columns:1fr}.dor,.dor+.dor{padding:24px 0;border-left:0}.dor+.dor{border-top:1px solid var(--linha)}}
+
+/* seções */
+section.bloco{padding:110px 0}
+.cab{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:56px;flex-wrap:wrap}
+
+/* serviços: linhas, não cards */
+.servicos{border-top:2px solid var(--tinta)}
+.servico{display:grid;grid-template-columns:1.1fr 1.4fr .9fr;gap:40px;padding:34px 0;border-bottom:1px solid var(--linha);align-items:start}
+.servico h3{font-size:30px;font-weight:700}
+.servico p{color:var(--musgo)}
+.servico ul{list-style:none;font-size:15.5px}
+.servico li{padding:3px 0 3px 22px;position:relative}
+.servico li::before{content:"";position:absolute;left:0;top:12px;width:10px;height:10px;border-radius:50%;border:2.5px solid var(--mata)}
+@media(max-width:860px){.servico{grid-template-columns:1fr;gap:12px}}
+
+/* método: sequência real */
+.metodo{background:var(--tinta);color:var(--papel);border-radius:36px;margin:0 16px}
+.metodo .lead{color:#A9C2B8}
+.passos{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;margin-top:20px}
+.passos::before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:linear-gradient(90deg,var(--mata),var(--lima))}
+.passo{padding-right:22px;position:relative}
+.passo .n{width:56px;height:56px;border-radius:50%;background:var(--tinta);border:2px solid var(--lima);display:grid;place-items:center;font:700 20px var(--display);color:var(--lima);margin-bottom:22px;position:relative}
+.passo h3{font-size:21px;font-weight:700;margin-bottom:8px}
+.passo p{color:#A9C2B8;font-size:15.5px}
+@media(max-width:900px){.passos{grid-template-columns:1fr;gap:28px}.passos::before{left:27px;right:auto;top:0;bottom:0;width:2px;height:auto}.passo{display:grid;grid-template-columns:56px 1fr;gap:0 18px}.passo .n{grid-row:span 2;margin:0}}
+
+/* painel de resultados */
+.dash .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.dash-lista{list-style:none;margin:28px 0 34px}
+.dash-lista li{padding:14px 0;border-bottom:1px solid var(--linha);display:flex;gap:14px}
+.dash-lista b{min-width:150px;font-family:var(--display);font-weight:700}
+.tela{background:var(--branco);border:1px solid var(--linha);border-radius:22px;padding:18px;box-shadow:0 24px 50px -30px rgba(15,42,36,.35)}
+.tela-barra{display:flex;gap:6px;margin-bottom:14px}
+.tela-barra i{width:10px;height:10px;border-radius:50%;background:var(--linha)}
+.tela-cab{background:linear-gradient(120deg,var(--tinta),#1D5A4A);color:#fff;border-radius:14px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.tela-cab b{font:700 16px var(--display)}
+.tela-cab span{background:rgba(255,255,255,.14);border-radius:999px;padding:4px 10px}
+.tela-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.tela-kpis div{background:var(--tinta);color:#fff;border-radius:12px;padding:12px}
+.tela-kpis small{font-size:11px;color:#A9C2B8;display:block}
+.tela-kpis strong{font:700 19px var(--display)}
+.barras{display:flex;align-items:end;gap:6px;height:110px;padding:12px;border:1px solid var(--linha);border-radius:12px}
+.barras i{flex:1;background:var(--mata);border-radius:4px 4px 0 0;opacity:.85}
+.barras i:nth-child(3n){background:var(--lima)}
+@media(max-width:900px){.dash .wrap{grid-template-columns:1fr}.tela-kpis{grid-template-columns:repeat(2,1fr)}.dash-lista b{min-width:120px}}
+
+/* prova social com prints reais */
+.prints{columns:3 280px;column-gap:20px}
+.print{break-inside:avoid;margin-bottom:20px;border-radius:18px;border:2px dashed #B9C9BE;background:var(--branco);min-height:220px;display:grid;place-items:center;text-align:center;padding:24px;color:var(--musgo);font-size:15px}
+.print:nth-child(2){min-height:320px}
+.print:nth-child(4){min-height:280px}
+.print img{border-radius:14px}
+
+/* segmentos */
+.segmentos{display:flex;flex-wrap:wrap;gap:12px}
+.segmentos span{padding:12px 20px;border-radius:999px;background:var(--branco);border:1px solid var(--linha);font-weight:500}
+
+/* FAQ */
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid var(--linha)}
+.faq summary{cursor:pointer;list-style:none;padding:24px 40px 24px 0;font:600 20px/1.3 var(--display);position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:6px;top:50%;width:14px;height:14px;border-right:2.5px solid var(--mata);border-bottom:2.5px solid var(--mata);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.faq details p{padding:0 0 24px;color:var(--musgo);max-width:68ch}
+
+/* CTA final */
+.final{text-align:left}
+.final .caixa{background:var(--mata);color:#fff;border-radius:36px;padding:72px 56px;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;position:relative;overflow:hidden}
+.final h2{max-width:16ch}
+.final p{color:#D8EFE6;margin-top:16px;max-width:46ch}
+.final .btn-wpp{background:var(--lima);color:var(--tinta);justify-self:start}
+.final .btn-wpp:hover{background:#fff}
+.final svg.rota{position:absolute;right:-20px;bottom:-10px;width:420px;opacity:.18}
+@media(max-width:860px){.final .caixa{grid-template-columns:1fr;padding:48px 28px}}
+
+footer{padding:56px 0 40px;font-size:15px;color:var(--musgo)}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center}
+footer img{height:34px;width:auto}
+footer nav{display:flex;gap:24px;flex-wrap:wrap}
+footer a{text-decoration:none}
+footer a:hover{color:var(--mata)}
+
+.wpp-flutuante{position:fixed;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.4);z-index:30}
+.wpp-flutuante svg{width:30px;height:30px;fill:#fff}
+
+/* ====== tema escuro com vidro ====== */
+:root{--papel:#0C2B24;--tinta:#FFFFFF;--musgo:#A7C4BA;--linha:rgba(255,255,255,.12);--vidro:rgba(255,255,255,.06);--vidro-borda:rgba(255,255,255,.14)}
+body{background:#0A241E;color:#fff;background-image:
+  radial-gradient(900px 600px at 85% -5%,rgba(201,238,91,.16),transparent 60%),
+  radial-gradient(800px 700px at -10% 30%,rgba(18,121,95,.45),transparent 60%),
+  radial-gradient(900px 700px at 110% 75%,rgba(18,121,95,.35),transparent 60%),
+  linear-gradient(180deg,#0C2B24,#0A241E)}
+.vidro,.painel,.dores .wrap,.metodo,.tela,.print,.segmentos span,.faq,.final .caixa,.kpi,.servico{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+header{background:rgba(10,36,30,.6)}
+header.rolou{border-color:var(--linha)}
+.btn-wpp{background:var(--lima);color:#0C2B24}
+.btn-wpp:hover{background:#fff;color:#0C2B24}
+.btn-sec{color:#fff;text-decoration-color:var(--lima)}
+.hero h1 span{color:var(--lima)}
+.painel{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid var(--vidro-borda);box-shadow:0 30px 70px -30px rgba(0,0,0,.6)}
+.painel,.painel-topo b{color:#fff}
+.hero::before{content:"";position:absolute;inset:-10% -10% 0 -10%;z-index:-1;background:
+ radial-gradient(520px 420px at 78% 40%,rgba(201,238,91,.22),transparent 65%),
+ radial-gradient(600px 500px at 10% 20%,rgba(18,121,95,.55),transparent 65%)}
+.hero{isolation:isolate}
+.metodo,.dash{position:relative}
+.metodo{color:#fff}
+.dash::before{content:"";position:absolute;right:0;top:10%;width:600px;height:500px;z-index:-1;background:radial-gradient(closest-side,rgba(18,121,95,.5),transparent)}
+.dash{isolation:isolate}
+.kpi{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08)}
+.grafico .no{fill:#123B31}
+.cursor path{fill:#0C2B24}
+.dores{background:transparent;border:0;padding:0 0 20px}
+.dores .wrap{background:var(--vidro);border:1px solid var(--vidro-borda);border-radius:28px;padding:0 32px}
+.dor+.dor{border-left-color:var(--linha)}
+@media(max-width:820px){.dor+.dor{border-top-color:var(--linha)}}
+.servicos{border-top:0;display:grid;gap:14px}
+.servico{background:var(--vidro);border:1px solid var(--vidro-borda);border-radius:24px;padding:32px}
+.servico li::before{border-color:var(--lima)}
+.servico ul{color:#E4EFEA}
+.metodo{background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid var(--vidro-borda)}
+.passo .n{background:#0F3329}
+.dash-lista li{border-bottom-color:var(--linha)}
+.tela{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid var(--vidro-borda);box-shadow:0 30px 70px -30px rgba(0,0,0,.6)}
+.tela-barra i{background:rgba(255,255,255,.25)}
+.tela-cab{background:linear-gradient(120deg,#12795F,#1D5A4A)}
+.tela-kpis div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08)}
+.barras{border-color:var(--linha)}
+.barras i{background:#2FA383}
+.print{background:var(--vidro);border-color:rgba(255,255,255,.22);color:var(--musgo)}
+.segmentos span{background:var(--vidro);border-color:var(--vidro-borda);color:#fff}
+.faq{background:var(--vidro);border:1px solid var(--vidro-borda);border-radius:24px;padding:8px 32px}
+.faq details:last-child{border-bottom:0}
+.faq summary::after{border-color:var(--lima)}
+.final .caixa{background:linear-gradient(135deg,rgba(18,121,95,.85),rgba(18,121,95,.45));border:1px solid rgba(201,238,91,.3)}
+.final .btn-wpp{background:var(--lima);color:#0C2B24}
+footer{color:var(--musgo)}
+footer a:hover{color:var(--lima)}
+.nota-ex{color:#8FAEA4}
+</style>
+</head>
+<body>
+
+<header id="topo">
+  <div class="wrap topo">
+    <a href="#" aria-label="ARK, início"><img src="logo.png" alt="ARK"></a>
+    <nav aria-label="Menu principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#metodo">Como trabalhamos</a>
+      <a href="#painel">Painel de resultados</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a class="btn btn-wpp js-wpp" href="#">Falar no WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Anúncios com direção. <span>Resultado que você acompanha.</span></h1>
+        <p class="lead">A ARK planeja e gerencia seus anúncios no Instagram, Facebook e Google, cuida do seu social media e entrega um painel com os números do seu negócio, atualizado todos os dias.</p>
+        <div class="acoes">
+          <a class="btn btn-wpp js-wpp" href="#">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+            Quero conversar com a ARK
+          </a>
+          <a class="btn btn-sec" href="#metodo">Ver como trabalhamos</a>
+        </div>
+        <p class="regiao">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          Laguna, Tubarão e região, com atendimento online para todo o Brasil
+        </p>
+      </div>
+
+      <div class="painel" aria-label="Exemplo do painel de resultados da ARK">
+        <div class="painel-topo"><b>Painel do cliente</b><span class="pilula">Atualizado hoje</span></div>
+        <div class="kpis">
+          <div class="kpi"><small>Contatos no WhatsApp</small><strong>148</strong><em>+32% vs mês anterior</em></div>
+          <div class="kpi"><small>Custo por contato</small><strong>R$ 6,10</strong><em>−18% vs mês anterior</em></div>
+          <div class="kpi"><small>Rotas até a loja</small><strong>63</strong><em>+21% vs mês anterior</em></div>
+        </div>
+        <svg class="grafico" viewBox="0 0 440 170" aria-hidden="true">
+          <defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#C9EE5B" stop-opacity=".28"/><stop offset="1" stop-color="#C9EE5B" stop-opacity="0"/></linearGradient></defs>
+          <g class="grade"><line x1="0" x2="440" y1="40" y2="40"/><line x1="0" x2="440" y1="85" y2="85"/><line x1="0" x2="440" y1="130" y2="130"/></g>
+          <path class="area" d="M10 140 L80 118 L150 126 L220 92 L290 98 L360 58 L430 30 L430 170 L10 170Z"/>
+          <path class="linha" d="M10 140 L80 118 L150 126 L220 92 L290 98 L360 58 L430 30"/>
+          <circle class="no" cx="80" cy="118" r="6" style="animation-delay:.7s"/>
+          <circle class="no" cx="220" cy="92" r="6" style="animation-delay:1.2s"/>
+          <circle class="no" cx="360" cy="58" r="6" style="animation-delay:1.8s"/>
+          <circle class="no" cx="430" cy="30" r="8" style="animation-delay:2.2s"/>
+        </svg>
+        <svg class="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l16 9-7 2-3 7z" fill="#0F2A24" stroke="#C9EE5B" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <p class="nota-ex">Números ilustrativos. Cada cliente vê os dados reais do próprio negócio.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="dores">
+    <div class="wrap">
+      <div class="dor"><p>“Já impulsionei post e não vi retorno.”<span>Impulsionar não é estratégia. Campanha boa começa pelo público e pelo objetivo certo.</span></p></div>
+      <div class="dor"><p>“Não sei para onde vai o meu dinheiro.”<span>Aqui cada real investido aparece no painel, com contatos, custo e resultado.</span></p></div>
+      <div class="dor"><p>“Não tenho tempo para cuidar do Instagram.”<span>A gente planeja, roteiriza e organiza o conteúdo do mês com você.</span></p></div>
+    </div>
+  </div>
+
+  <section class="bloco" id="servicos">
+    <div class="wrap">
+      <div class="cab">
+        <h2>O que a ARK faz pelo seu negócio</h2>
+        <p class="lead">Tudo pensado para um objetivo: mais clientes chegando até você, pelo WhatsApp ou pela porta.</p>
+      </div>
+      <div class="servicos">
+        <div class="servico">
+          <h3>Meta Ads</h3>
+          <p>Campanhas no Instagram e no Facebook para gerar conversas no WhatsApp, visitas ao perfil e vendas.</p>
+          <ul><li>Público e região definidos</li><li>Criativos e textos dos anúncios</li><li>Ajustes semanais de verba</li></ul>
+        </div>
+        <div class="servico">
+          <h3>Google Ads</h3>
+          <p>Anúncios para quem já está procurando o que você vende, com foco em ligações, WhatsApp e rotas até o seu endereço.</p>
+          <ul><li>Palavras-chave aprovadas com você</li><li>Rede de pesquisa e Maps</li><li>Termos ruins bloqueados</li></ul>
+        </div>
+        <div class="servico">
+          <h3>Social media</h3>
+          <p>Cronograma mensal com ideias, roteiros de vídeo e artes, alinhado com o que está rodando nos anúncios.</p>
+          <ul><li>Roteiros prontos para gravar</li><li>Artes no padrão da sua marca</li><li>Reunião de alinhamento</li></ul>
+        </div>
+        <div class="servico">
+          <h3>Painel de resultados</h3>
+          <p>Um link exclusivo com Meta, Google, Instagram e Google Meu Negócio no mesmo lugar, atualizado automaticamente.</p>
+          <ul><li>Escolha o período que quiser</li><li>Comparação com o mês anterior</li><li>Sem relatório em PDF para esperar</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco metodo" id="metodo">
+    <div class="wrap">
+      <div class="cab">
+        <h2>Como trabalhamos, do primeiro contato ao resultado</h2>
+        <p class="lead">Um processo simples e transparente. Você sabe o que está sendo feito em cada etapa.</p>
+      </div>
+      <div class="passos">
+        <div class="passo"><div class="n">1</div><h3>Diagnóstico</h3><p>Entendemos o seu negócio, seus clientes, sua região e o que já foi feito.</p></div>
+        <div class="passo"><div class="n">2</div><h3>Plano</h3><p>Definimos objetivo, público, verba e canais. Tudo aprovado com você.</p></div>
+        <div class="passo"><div class="n">3</div><h3>Campanhas no ar</h3><p>Criamos os anúncios e o conteúdo e colocamos tudo para rodar.</p></div>
+        <div class="passo"><div class="n">4</div><h3>Acompanhamento</h3><p>Você acompanha os números no painel, todos os dias.</p></div>
+        <div class="passo"><div class="n">5</div><h3>Ajuste contínuo</h3><p>Mensalmente revisamos o que funcionou e aumentamos o que traz resultado.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco dash" id="painel">
+    <div class="wrap">
+      <div>
+        <h2>Seu resultado num link, não num relatório</h2>
+        <ul class="dash-lista">
+          <li><b>Tudo junto</b><span>Meta Ads, Google Ads, Instagram e Google Meu Negócio na mesma tela.</span></li>
+          <li><b>Sempre atualizado</b><span>Os dados entram sozinhos todos os dias, sem esperar fechamento do mês.</span></li>
+          <li><b>Do seu jeito</b><span>Escolha o período e compare com o mês anterior ou com o ano passado.</span></li>
+          <li><b>Fácil de ler</b><span>Contatos, custo por contato, rotas e ligações, em números claros.</span></li>
+        </ul>
+        <a class="btn btn-wpp js-wpp" href="#">Quero ver o painel funcionando</a>
+      </div>
+      <div class="tela" aria-label="Ilustração do painel de resultados">
+        <div class="tela-barra"><i></i><i></i><i></i></div>
+        <div class="tela-cab"><b>Resultados do mês</b><span>01/11 a 30/11</span></div>
+        <div class="tela-kpis">
+          <div><small>Investimento</small><strong>R$ 900</strong></div>
+          <div><small>Contatos</small><strong>148</strong></div>
+          <div><small>Custo/contato</small><strong>R$ 6,10</strong></div>
+          <div><small>Rotas</small><strong>63</strong></div>
+        </div>
+        <div class="barras" aria-hidden="true"><i style="height:35%"></i><i style="height:48%"></i><i style="height:40%"></i><i style="height:58%"></i><i style="height:52%"></i><i style="height:66%"></i><i style="height:61%"></i><i style="height:74%"></i><i style="height:70%"></i><i style="height:86%"></i><i style="height:80%"></i><i style="height:95%"></i></div>
+        <p class="nota-ex">Ilustração com números de exemplo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção "O que os clientes dizem" entra aqui quando os prints estiverem prontos -->
+
+  <section class="bloco" style="padding-top:20px">
+    <div class="wrap">
+      <div class="cab"><h2>Para quem trabalhamos</h2><p class="lead">Negócios locais que vivem de atendimento, agenda e visita.</p></div>
+      <div class="segmentos">
+        <span>Clínicas e saúde</span><span>Pilates e fisioterapia</span><span>Lojas e varejo</span><span>Restaurantes</span><span>Imobiliárias</span><span>Prestadores de serviço</span><span>Assistência técnica</span><span>Indústria e B2B</span><span>Lojistas de iPhone</span><span>Materiais de construção</span><span>Lojas de roupas</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco" id="duvidas" style="padding-top:20px">
+    <div class="wrap">
+      <div class="cab"><h2>Dúvidas comuns</h2></div>
+      <div class="faq">
+        <details><summary>Qual é o investimento mínimo em anúncios?</summary><p>Depende do seu objetivo e da sua região. No diagnóstico indicamos uma verba realista para o seu caso, e a verba dos anúncios é paga direto às plataformas, separada da nossa gestão.</p></details>
+        <details><summary>Em quanto tempo vejo resultado?</summary><p>As campanhas começam a gerar dados nos primeiros dias. Os primeiros 30 dias servem para testar e ajustar. A partir daí, otimizamos para reduzir o custo por contato.</p></details>
+        <details><summary>Preciso ter site?</summary><p>Não. Muitas campanhas levam direto para o WhatsApp, para o seu perfil no Instagram ou para as rotas no Google Maps.</p></details>
+        <details><summary>Tem fidelidade?</summary><p>Conversamos sobre o modelo de contrato no diagnóstico, de acordo com o serviço contratado.</p></details>
+        <details><summary>Como funciona o painel de resultados?</summary><p>Você recebe um link exclusivo. Ao abrir, escolhe o período e vê os números do Meta, do Google, do Instagram e do Google Meu Negócio, atualizados automaticamente todos os dias.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" style="padding:20px 0 40px">
+    <div class="wrap">
+      <div class="caixa">
+        <svg class="rota" viewBox="0 0 420 160" aria-hidden="true"><path d="M10 140 L110 100 L190 118 L280 60 L410 20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="110" cy="100" r="10" fill="#fff"/><circle cx="280" cy="60" r="10" fill="#fff"/><circle cx="410" cy="20" r="12" fill="#fff"/></svg>
+        <div>
+          <h2>Vamos colocar o seu negócio no caminho certo?</h2>
+          <p>Chame a ARK no WhatsApp. Conversamos sobre o seu momento e mostramos o que faríamos no seu caso, sem compromisso.</p>
+        </div>
+        <a class="btn btn-wpp js-wpp" href="#">Falar com a ARK no WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="logo.png" alt="ARK">
+    <span>ARK – Direção e Resultado no seu Negócio</span>
+    <nav aria-label="Rodapé">
+      <a href="https://www.instagram.com/arktrafego" target="_blank" rel="noopener">Instagram</a>
+      <a class="js-wpp" href="#">WhatsApp</a>
+      <a href="privacidade.html">Política de privacidade</a>
+    </nav>
+  </div>
+</footer>
+
+<a class="wpp-flutuante js-wpp" href="#" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+
+<script>
+// Número do WhatsApp da ARK (com DDI e DDD, só números)
+var WHATS = '5548996972942';
+var MSG = 'Olá, vim pelo site da ARK e quero saber mais sobre o trabalho de vocês.';
+document.querySelectorAll('.js-wpp').forEach(function(a){
+  a.href = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(MSG);
+  a.target = '_blank'; a.rel = 'noopener';
+});
+var h = document.getElementById('topo');
+addEventListener('scroll', function(){ h.classList.toggle('rolou', scrollY > 8); }, {passive:true});
+</script>
+</body>
+</html>
